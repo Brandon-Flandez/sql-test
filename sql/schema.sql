@@ -25,3 +25,12 @@ CREATE TABLE ventas (
     FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
     FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
 );
+
+CREATE TABLE ventas_clean (
+    id_venta INT,
+    cliente VARCHAR(100),
+    producto VARCHAR(100),
+    precio DECIMAL(10,2),
+    cantidad INT,
+    fecha DATE
+);

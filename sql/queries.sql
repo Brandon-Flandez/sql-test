@@ -23,3 +23,27 @@ JOIN clientes c
 ON v.id_cliente = c.id_cliente
 JOIN productos p
 ON v.id_producto = p.id_producto;
+
+INSERT INTO ventas_clean (
+    id_venta,
+    cliente,
+    producto,
+    precio,
+    cantidad,
+    fecha
+)
+SELECT
+    id_venta,
+
+    UPPER(LTRIM(RTRIM(cliente))) AS cliente,
+
+    producto,
+
+    TRY_CAST(REPLACE(precio, '$', '') AS DECIMAL(10,2)) AS precio,
+
+    TRY_CAST(cantidad AS INT) AS cantidad,
+
+    TRY_CAST(fecha AS DATE) AS fecha
+
+FROM ventas_raw
+WHERE precio IS NOT NULL;
